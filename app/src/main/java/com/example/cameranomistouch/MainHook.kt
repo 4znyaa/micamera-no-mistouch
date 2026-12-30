@@ -92,7 +92,7 @@ class MainHook : IXposedHookLoadPackage {
                     "已拦截距离传感器注册: ${sensor.name} via $methodName"
                 )
                 // registerListener* 返回 boolean；registerListenerImpl 视版本可能为 void/boolean
-                val returnType = param.method?.returnType
+                val returnType = (param.method as? Method)?.returnType
                 param.result =
                     if (returnType == java.lang.Boolean.TYPE) java.lang.Boolean.FALSE else null
             }
